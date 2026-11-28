@@ -1,0 +1,51 @@
+{
+  "command": [
+    "node",
+    "app.mjs"
+  ],
+  "expected": {
+    "totals": {
+      "charged_cents": 900,
+      "refunded_cents": 550,
+      "outstanding_cents": 350
+    },
+    "by_type": [
+      {
+        "type": "Jam",
+        "issued": 4,
+        "returned": 3,
+        "outstanding": 1,
+        "unmatched": 2,
+        "charged_cents": 400,
+        "refunded_cents": 300,
+        "outstanding_cents": 100
+      },
+      {
+        "type": "Soup",
+        "issued": 2,
+        "returned": 1,
+        "outstanding": 1,
+        "unmatched": 0,
+        "charged_cents": 500,
+        "refunded_cents": 250,
+        "outstanding_cents": 250
+      }
+    ],
+    "unmatched_returns": [
+      {
+        "event": "return-1",
+        "type": "Jam",
+        "requested": 4,
+        "accepted": 3,
+        "unmatched": 1
+      },
+      {
+        "event": "return-3",
+        "type": "Jam",
+        "requested": 1,
+        "accepted": 0,
+        "unmatched": 1
+      }
+    ]
+  }
+}

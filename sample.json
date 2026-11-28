@@ -1,0 +1,50 @@
+{
+  "jar_types": [
+    {
+      "type": "Jam",
+      "deposit_cents": 100
+    },
+    {
+      "type": "Soup",
+      "deposit_cents": 250
+    }
+  ],
+  "events": [
+    {
+      "id": "counter-1",
+      "action": "issue",
+      "type": "Jam",
+      "quantity": 3
+    },
+    {
+      "id": "counter-2",
+      "action": "issue",
+      "type": "Soup",
+      "quantity": 2
+    },
+    {
+      "id": "return-1",
+      "action": "return",
+      "type": "Jam",
+      "quantity": 4
+    },
+    {
+      "id": "return-2",
+      "action": "return",
+      "type": "Soup",
+      "quantity": 1
+    },
+    {
+      "id": "return-3",
+      "action": "return",
+      "type": "Jam",
+      "quantity": 1
+    },
+    {
+      "id": "counter-3",
+      "action": "issue",
+      "type": "Jam",
+      "quantity": 1
+    }
+  ]
+}
