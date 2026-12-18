@@ -19,3 +19,7 @@ Define the fixed deposit for each jar type in integer cents, then enter issue an
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `outstanding_jars`
+
+Count unreturned jars across types regardless of deposit amount. JSON input supports UTF-8 with or without a byte order mark.

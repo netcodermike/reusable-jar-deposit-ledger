@@ -60,12 +60,13 @@ function analyze(data) {
   for (const field of ['charged_cents', 'refunded_cents', 'outstanding_cents']) {
     totals[field] = byType.reduce((total, row) => safe(total + row[field], field), 0);
   }
-  return { totals, by_type: byType, unmatched_returns: unmatched };
+  const outstanding_jars = byType.reduce((total, row) => safe(total + row.outstanding, 'Outstanding jars'), 0);
+  return { outstanding_jars, totals, by_type: byType, unmatched_returns: unmatched };
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2
